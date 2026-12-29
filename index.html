@@ -33,7 +33,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{width:var(--wrap);margin-inline:auto}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .red{color:var(--red)}
 .skip{position:absolute;left:12px;top:-60px;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;z-index:100;text-decoration:none}
 .skip:focus{top:12px}
@@ -41,65 +41,60 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* 3D canvas sits behind the stage sections */
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
-.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 58%,rgba(225,29,72,.16),transparent 70%)}
 main,footer,.nav{position:relative;z-index:1}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(7,7,9,.72);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 .nav .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;text-decoration:none;letter-spacing:-.01em}
-.rec{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(225,29,72,.18);animation:rec 2.4s ease-in-out infinite}
-@keyframes rec{50%{opacity:.35}}
+.brand{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--red);}
 .nav nav{display:flex;gap:26px}
 .nav nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:14px 0;transition:color .2s}
 .nav nav a:hover{color:var(--ink)}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s}
-.pill:hover{transform:translateY(-2px)} .pill:active{transform:scale(.97)}
-.pill-red{background:var(--red);color:#fff} .pill-red:hover{background:#f0284f}
-.pill-ghost{border-color:var(--line-2);background:rgba(7,7,9,.4)} .pill-ghost:hover{border-color:var(--ink)}
-.nav .pill{min-height:30px;padding:0 14px;font-size:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid transparent;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
+.pill:active{transform:scale(.98)}
+.pill-red{background:var(--ink);color:var(--bg)} .pill-red:hover{background:#ffffff}
+.pill-ghost{border-color:var(--line-2);background:rgba(7,7,9,.4)} .pill-ghost:hover{border-color:var(--muted)}
+.nav .pill{min-height:32px;padding:0 14px;font-size:13px;border-radius:8px}
 
 /* stage sections: transparent so the 3D shows through */
 .stage{position:relative;height:100vh;min-height:620px;overflow:hidden}
 .hero-copy{position:absolute;left:0;right:0;top:calc(52px + 7vh);text-align:center;padding:0 20px}
 .hero-copy .mono{color:var(--muted)}
-h1{font-size:clamp(44px,7.4vw,112px);line-height:.94;letter-spacing:-.05em;margin:16px auto 18px;font-weight:700;max-width:12ch}
-h1 span{background:linear-gradient(92deg,#ff5b7f,var(--red) 55%,#ff9a5b);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(42px,6.2vw,96px);line-height:.98;letter-spacing:-.045em;margin:16px auto 20px;font-weight:500;max-width:17ch}
+h1 span{color:var(--muted)}
 .hero-copy p{color:var(--muted);font-size:clamp(16px,1.6vw,20px);max-width:46ch;margin:0 auto}
 .hero-now{position:absolute;left:0;right:0;bottom:5vh;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;text-align:center;padding:0 20px}
-.hero-now h2{margin:0;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
-.hint i{width:1px;height:34px;background:linear-gradient(var(--dim),transparent);animation:drip 2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-now h2{margin:0;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;font-weight:500}
 
 /* specs strip */
 .specs{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:2}
 .specs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .spec{padding:44px 24px 40px 0}
 .spec + .spec{padding-left:24px;border-left:1px solid var(--line)}
-.spec b{display:block;font-size:clamp(34px,4.2vw,56px);letter-spacing:-.04em;line-height:1;font-weight:600}
+.spec b{display:block;font-size:clamp(34px,4.2vw,56px);letter-spacing:-.04em;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
 .spec span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
 
 /* long-form stage */
 .long-panel{position:absolute;right:max(24px,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);width:min(430px,40vw)}
-.long-panel h2,.reels-head h2,.block h2{font-size:clamp(36px,4.6vw,64px);line-height:.98;letter-spacing:-.045em;margin:12px 0 16px;font-weight:700}
+.long-panel h2,.reels-head h2,.block h2{font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.04em;margin:12px 0 16px;font-weight:500}
 .long-panel p,.reels-head p{color:var(--muted);margin:0 0 26px}
-.film{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(16,16,21,.78);backdrop-filter:blur(10px);margin-bottom:12px;cursor:pointer;text-align:left;width:100%;transition:transform .25s var(--ease),border-color .25s}
-.film:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.film{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(16,16,21,.78);backdrop-filter:blur(10px);margin-bottom:12px;cursor:pointer;text-align:left;width:100%;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.film:hover{border-color:var(--line-2);background:rgba(22,22,29,.86)}
 .film img{width:132px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.film b{display:block;font-size:18px;letter-spacing:-.02em}
+.film b{display:block;font-size:18px;font-weight:500;letter-spacing:-.01em}
 .film span{display:block;color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:4px;letter-spacing:.04em}
-.film em{font-style:normal;color:var(--red)}
+.film em{font-style:normal;color:var(--muted)}
 
 /* reels stage */
 .reels-head{position:absolute;left:max(24px,calc((100vw - 1180px)/2));top:calc(52px + 6vh);max-width:440px}
 .front{position:absolute;left:0;right:0;bottom:calc(64px + 4vh);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none}
-.front h3{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+.front h3{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:500}
 .front .pill{pointer-events:auto}
-.new{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:3px 9px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;margin-left:8px;vertical-align:middle}
+.new{color:var(--red);font-family:var(--mono);font-size:12px;font-weight:400;margin-left:10px;vertical-align:middle;letter-spacing:0}
 .reel-list{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-.reel-list button{border:1px solid var(--line-2);background:rgba(7,7,9,.55);border-radius:999px;min-height:36px;padding:0 13px;font-size:12px;cursor:pointer;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
-.reel-list button:hover,.reel-list button[aria-current="true"]{color:var(--ink);border-color:var(--red)}
+.reel-list button{border:1px solid var(--line-2);background:rgba(7,7,9,.55);border-radius:8px;min-height:36px;padding:0 13px;font-size:12px;cursor:pointer;color:var(--muted);transition:color .2s var(--ease),border-color .2s var(--ease)}
+.reel-list button:hover{color:var(--ink);border-color:var(--muted)} .reel-list button[aria-current="true"]{color:var(--ink);border-color:var(--red)}
 #reels{cursor:grab}
 #reels.hovering{cursor:pointer}
 
@@ -107,14 +102,14 @@ h1 span{background:linear-gradient(92deg,#ff5b7f,var(--red) 55%,#ff9a5b);-webkit
 .block{position:relative;z-index:2;background:var(--bg);padding:130px 0;border-top:1px solid var(--line)}
 .block .lede{color:var(--muted);max-width:52ch;margin:0 0 56px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .3s var(--ease),border-color .3s}
-.step:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s var(--ease)}
+.step:hover{border-color:var(--line-2)}
+.fig{margin:-8px -8px 16px;border-radius:12px;overflow:hidden;--hairline-plate:#101015;--hairline-hi:#F4F4F6;--hairline-edge:#9d9daa;--hairline-mid:#4c4c58;--hairline-lo:#25252e;--hairline-stroke:1}
+.read{display:flex;justify-content:space-between;color:var(--dim);margin:0 0 16px}
+.read b{font-weight:400;color:var(--muted)}
 .step .mono{color:var(--red)}
-.step h3{font-size:26px;letter-spacing:-.02em;margin:22px 0 10px}
-.step p{color:var(--muted);margin:0 0 24px}
-.track{display:flex;gap:3px;height:20px}
-.track i{display:block;border-radius:3px;background:var(--line-2)}
-.track i.on{background:var(--red)}
+.step h3{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
+.step p{color:var(--muted);margin:0}
 
 .contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px}
 .links{margin-top:28px;border-top:1px solid var(--line)}
@@ -124,12 +119,12 @@ h1 span{background:linear-gradient(92deg,#ff5b7f,var(--red) 55%,#ff9a5b);-webkit
 form.book{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
-.field label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field label{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:13px 14px;min-height:48px;outline:none;transition:border-color .2s}
 .field textarea{min-height:110px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
 .err{color:var(--red);font-size:13px;min-height:1em}
-form.book .pill{grid-column:1/-1;border-radius:12px}
+form.book .pill{grid-column:1/-1}
 .note{grid-column:1/-1;color:var(--dim);font-size:13px;margin:0}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:30px 0;z-index:2}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;color:var(--dim);flex-wrap:wrap}
@@ -150,7 +145,6 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
 
 /* load-in */
 .enter{animation:rise 1s var(--ease) both}
-.enter.d2{animation-delay:.12s}.enter.d3{animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 
 @media (max-width:860px){
@@ -182,7 +176,6 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
@@ -204,16 +197,15 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <div class="hero-copy">
       <!-- EDIT HERE: role line, headline and intro -->
       <p class="mono enter"><span class="red">&#9679; REC</span>&nbsp; Video editor &middot; Medical student</p>
-      <h1 class="enter d2">Your medicine, made easy to <span>watch.</span></h1>
-      <p class="enter d3">I edit YouTube videos and Shorts for doctors and health creators. I&rsquo;m also a medical student, so you spend less time explaining terms or correcting visuals.</p>
+      <h1 class="enter">Your medicine, made easy to <span>watch.</span></h1>
+      <p class="enter">I edit YouTube videos and Shorts for doctors and health creators. I&rsquo;m also a medical student, so you spend less time explaining terms or correcting visuals.</p>
     </div>
     <img class="fallback" src="./thumbnails/ghost-pepper-3d.jpg" alt="3D animation of a tear in the lower esophagus" width="1280" height="720">
     <div class="hero-now">
       <h2>The Ghost Pepper Case</h2>
       <button class="pill pill-red" type="button" data-play="lf02">Watch the film</button>
     </div>
-    <div class="hint mono" aria-hidden="true">Scroll<i></i></div>
-  </section>
+      </section>
 
   <!-- ============ SPECS ============ -->
   <section class="specs" aria-label="At a glance">
@@ -231,7 +223,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <img class="fallback" src="./thumbnails/long-demo.jpg" alt="Map of the Siliguri corridor from the Shiliguri Corridor documentary" width="1280" height="720" loading="lazy">
     <div class="long-panel">
       <p class="mono red">16:9 &middot; YouTube &amp; long-form</p>
-      <h2>Stories with room to breathe.</h2>
+      <h2>Stories with room to breathe</h2>
       <p>Explainers and documentaries where the diagrams, labels and 3D shots do the explaining while the voice moves the story forward.</p>
       <!-- EDIT HERE: long-form titles -->
       <button class="film" type="button" data-play="long-demo"><img src="./thumbnails/long-demo.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>Shiliguri Corridor</b><span><em>Documentary</em> &middot; 01:35 &middot; 1080p</span></div></button>
@@ -243,7 +235,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   <section id="reels" class="stage" aria-label="Shorts, Reels and TikTok">
     <div class="reels-head">
       <p class="mono red">9:16 &middot; Shorts / Reels / TikTok</p>
-      <h2>Made for the thumb.</h2>
+      <h2>Made for the thumb</h2>
       <p>Doctors and creators talking to camera, with quick hooks, 3D body animation and captions. Keep scrolling to spin the ring and tap the phone in front.</p>
     </div>
     <div class="front" aria-live="polite">
@@ -258,13 +250,13 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   <section id="workflow" class="block">
     <div class="wrap">
       <p class="mono red">How an edit runs</p>
-      <h2>Three steps from raw footage to upload.</h2>
+      <h2>Three steps from raw footage to upload</h2>
       <p class="lede">You send the files once. I come back with a cut to review, then final exports sized for every platform you post on.</p>
       <!-- EDIT HERE: your workflow -->
       <div class="steps">
-        <div class="step"><span class="mono">Step 01 / Brief</span><h3>Brief and footage</h3><p>Share the raw files, a reference video you like and the platform. I note the hook, the length and the style before cutting.</p><div class="track" aria-hidden="true"><i class="on" style="flex:3"></i><i style="flex:5"></i><i style="flex:2"></i><i style="flex:4"></i></div></div>
-        <div class="step"><span class="mono">Step 02 / Cut</span><h3>First cut in 48 hours</h3><p>Story, pacing, sound design, captions and motion graphics. You leave notes against timecodes and I make the changes.</p><div class="track" aria-hidden="true"><i style="flex:3"></i><i class="on" style="flex:5"></i><i style="flex:2"></i><i style="flex:4"></i></div></div>
-        <div class="step"><span class="mono">Step 03 / Deliver</span><h3>Export for every platform</h3><p>Masters in 16:9 for YouTube and 9:16 for Shorts, Reels and TikTok, with a cover frame ready to upload.</p><div class="track" aria-hidden="true"><i style="flex:3"></i><i style="flex:5"></i><i style="flex:2"></i><i class="on" style="flex:4"></i></div></div>
+        <div class="step"><div class="fig" data-fig="riffle" aria-label="A bin of your clips. Point at one and it stands up"></div><p class="read mono"><span>Step 01 / Brief</span><b data-read="riffle"></b></p><h3>Brief and footage</h3><p>Share the raw files, a reference video you like and the platform. I note the hook, the length and the style before cutting.</p></div>
+        <div class="step"><div class="fig" data-fig="exploded" aria-label="The edit in layers: picture, motion, captions, sound"></div><p class="read mono"><span>Step 02 / Cut</span><b data-read="exploded"></b></p><h3>First cut in 48 hours</h3><p>Story, pacing, sound design, captions and motion graphics. You leave notes against timecodes and I make the changes.</p></div>
+        <div class="step"><div class="fig" data-fig="phone" aria-label="A phone in layers, for the 9:16 exports"></div><p class="read mono"><span>Step 03 / Deliver</span><b data-read="phone"></b></p><h3>Export for every platform</h3><p>Masters in 16:9 for YouTube and 9:16 for Shorts, Reels and TikTok, with a cover frame ready to upload.</p></div>
       </div>
     </div>
   </section>
@@ -274,7 +266,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <div class="wrap contact-grid">
       <div>
         <p class="mono red">Book an edit</p>
-        <h2>Send me your footage.</h2>
+        <h2>Send me your footage</h2>
         <p class="lede" style="margin-bottom:0">Tell me what you are making and when it needs to go live. I reply on WhatsApp, usually the same day.</p>
         <!-- EDIT HERE: contact links -->
         <div class="links">
@@ -307,6 +299,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 
 <script>
 /* ===================== EDIT HERE: your videos =====================
@@ -348,7 +341,7 @@ const list = document.getElementById('reel-list');
 REEL_IDS.forEach(id => { const b = document.createElement('button'); b.type='button'; b.textContent = VIDEOS[id].title; b.dataset.id = id; b.onclick = () => playVideo(id); list.appendChild(b); });
 window.setFront = id => {
   const v = VIDEOS[id]; window.frontId = id;
-  document.getElementById('front-title').innerHTML = v.title + (v.isNew ? '<span class="new">NEW</span>' : '');
+  document.getElementById('front-title').innerHTML = v.title + (v.isNew ? '<span class="new">New</span>' : '');
   document.getElementById('front-tag').textContent = v.tag || 'Reel';
   list.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === id));
 };
@@ -381,6 +374,15 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, p
 catch (e) { document.documentElement.classList.add('no-gl'); canvas.remove(); throw e; }
 if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add('no-gl'); }
 gsap.registerPlugin(ScrollTrigger);
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const lenis = new Lenis({ lerp:.085, wheelMultiplier:.9, smoothWheel:true });
+  window.lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = document.querySelector(a.getAttribute('href')); if (el){ e.preventDefault(); lenis.scrollTo(el, { offset:0, duration:1.4 }); } }));
+  const dl = document.getElementById('player');
+  new MutationObserver(() => dl.open ? lenis.stop() : lenis.start()).observe(dl, { attributes:true, attributeFilter:['open'] });
+}
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = () => innerWidth < 760;
@@ -483,7 +485,6 @@ const prog = k => self => { P[k] = self.progress; };
 // hero: the monitor rises, turns to face you and grows
 gsap.timeline({ scrollTrigger:{ trigger:'#hero', start:'top top', end:'+=130%', scrub:1, pin:true, anticipatePin:1, onUpdate:prog('h') } })
   .to('.hero-copy', { y:-80, opacity:0, ease:'none' }, 0)
-  .to('.hint', { opacity:0, duration:.1 }, 0)
   .to('.hero-now', { opacity:1, ease:'none', duration:.35 }, .6);
 // long-form: the monitor slides aside and plays the second film
 gsap.timeline({ scrollTrigger:{ trigger:'#long', start:'top top', end:'+=110%', scrub:1, pin:true, anticipatePin:1, onUpdate:prog('l') } })
@@ -499,7 +500,7 @@ ScrollTrigger.create({ trigger:'#workflow', start:'top bottom', end:'top 20%', o
 
 const mix = (a, b, t) => a + (b - a) * t;
 function pose(){
-  for (const k in P) Q[k] += (P[k] - Q[k]) * (reduce ? 1 : .09);
+  for (const k in P) Q[k] += (P[k] - Q[k]) * ease(5.5);
   const mob = innerWidth < 860;
   let m = { mx:0, my:mob ? -1.5 : -1.2, mz:0, rx:.22, ry:-.62, ms:mob ? .9 : .6 };
   const steps = [
@@ -540,34 +541,40 @@ function syncVideos(){
 }
 
 /* ---- render ---- */
-const clock = new THREE.Clock(); let lastFront = null, auto = 0;
+const clock = new THREE.Clock(); let lastFront = null;
+// the pointer, eased: the monitor and the ring lean toward it
+const M = { x:0, y:0, tx:0, ty:0 };
+if (!reduce && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { M.tx = e.clientX/innerWidth*2-1; M.ty = e.clientY/innerHeight*2-1; }, { passive:true });
+document.addEventListener('pointerleave', () => { M.tx = 0; M.ty = 0; });
 function resize(){
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight, false);
 }
 addEventListener('resize', resize); resize();
 const tmp = new THREE.Vector3();
-function frame(){
+let last = performance.now(), dt = 1/60;
+const ease = rate => reduce ? 1 : 1 - Math.exp(-rate * dt);   // frame-rate independent smoothing
+function frame(now){
+  dt = Math.min(.05, ((now || performance.now()) - last) / 1000); last = now || performance.now();
+  M.x += (M.tx - M.x) * ease(4); M.y += (M.ty - M.y) * ease(4);
   pose();
   const t = clock.getElapsedTime(), k = fit(), introY = (1 - S.intro) * -1.4;
   showFilm(S.film);
-  monitor.position.set(S.mx*k, (S.my + introY + (reduce ? 0 : Math.sin(t*.8)*.04))*k, S.mz);
-  monitor.rotation.set(S.rx + (1-S.intro)*.3, S.ry + (1-S.intro)*-.4, 0);
+  monitor.position.set(S.mx*k, (S.my + introY)*k, S.mz);
+  monitor.rotation.set(S.rx + (1-S.intro)*.3 - M.y*.07, S.ry + (1-S.intro)*-.4 + M.x*.12, 0);
   monitor.scale.setScalar(Math.max(0.0001, S.ms * k * (.6 + .4*S.intro)));
   monitor.visible = S.ms > .41 || S.rs < .98;
-  if (!reduce) auto += .0016 * (hovered ? 0 : 1);
   ring.scale.setScalar(Math.max(0.0001, S.rs * k * (innerWidth < 860 ? 1.55 : 1)));
   ring.position.y = S.ringY * k;
-  ring.rotation.set(.06, -(S.rot + auto*(S.rs>.9?1:0)), 0);
+  ring.rotation.set(.06 - M.y*.05, -(S.rot + M.x*.18), 0);
   ring.visible = S.rs > .01;
-  rim.intensity = 30 + 12*Math.sin(t*1.3);
   // which phone is in front?
   if (ring.visible){
     let best = null, bz = -Infinity;
     phones.forEach(p => {
       p.getWorldPosition(tmp); if (tmp.z > bz){ bz = tmp.z; best = p; }
       const lift = (p.userData.id === hovered ? .18 : 0);
-      p.position.y += (lift - p.position.y) * .15;
+      p.position.y += (lift - p.position.y) * ease(10);
     });
     if (best && best.userData.id !== lastFront){ lastFront = best.userData.id; setFront(lastFront); }
   }
@@ -577,6 +584,18 @@ function frame(){
 }
 requestAnimationFrame(frame);
 addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+<script type="module">
+// Line figures from @lucasmarkes/hairline (MIT, github.com/lucasmarkes/hairline). They answer the pointer;
+// on touch screens they play their own short tour instead.
+import { riffle, exploded, phone } from 'https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/dist/index.js';
+const figs = { riffle, exploded, phone };
+const touch = !matchMedia('(hover:hover)').matches;
+document.querySelectorAll('[data-fig]').forEach(el => {
+  const name = el.dataset.fig, out = document.querySelector(`[data-read="${name}"]`);
+  figs[name](el, { intensity:.55, theme:'dark', label:el.getAttribute('aria-label'), play:touch,
+    onRead: text => { if (out) out.textContent = text === 'rest' ? '' : text; } });
+});
 </script>
 </body>
 </html>
