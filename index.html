@@ -87,14 +87,15 @@ h1 span{color:var(--muted)}
 .film em{font-style:normal;color:var(--muted)}
 
 /* reels stage */
-.reels-head{position:absolute;left:max(24px,calc((100vw - 1180px)/2));top:calc(52px + 6vh);max-width:440px}
-.front{position:absolute;left:0;right:0;bottom:calc(64px + 4vh);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none}
+.reels-head{position:absolute;left:max(24px,calc((100vw - 1180px)/2));top:calc(52px + 5vh);bottom:5vh;width:min(380px,32vw);display:flex;flex-direction:column}
+.front{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:20px;border-top:1px solid var(--line)}
+.front .mono{color:var(--dim);margin:0}
 .front h3{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:500}
-.front .pill{pointer-events:auto}
+.front .pill{margin-top:8px}
 .new{color:var(--red);font-family:var(--mono);font-size:12px;font-weight:400;margin-left:10px;vertical-align:middle;letter-spacing:0}
-.reel-list{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-.reel-list button{border:1px solid var(--line-2);background:rgba(7,7,9,.55);border-radius:8px;min-height:36px;padding:0 13px;font-size:12px;cursor:pointer;color:var(--muted);transition:color .2s var(--ease),border-color .2s var(--ease)}
-.reel-list button:hover{color:var(--ink);border-color:var(--muted)} .reel-list button[aria-current="true"]{color:var(--ink);border-color:var(--red)}
+.reel-list{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding-top:16px}
+.reel-list button{border:0;border-top:1px solid var(--line);background:none;border-radius:0;min-height:36px;padding:0;text-align:left;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:var(--muted);transition:color .2s var(--ease),border-color .2s var(--ease)}
+.reel-list button:hover{color:var(--ink)} .reel-list button[aria-current="true"]{color:var(--ink);box-shadow:inset 2px 0 0 var(--red);padding-left:10px}
 #reels{cursor:grab}
 #reels.hovering{cursor:pointer}
 
@@ -147,6 +148,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
 .enter{animation:rise 1s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 
+@media (max-height:760px) and (min-width:861px){ .reels-head > p:not(.mono){display:none} .reels-head h2{font-size:clamp(32px,4vw,52px)} }
 @media (max-width:860px){
   .nav nav{display:none}
   .specs .wrap{grid-template-columns:1fr 1fr}
@@ -155,7 +157,9 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   .long-panel{left:16px;right:16px;width:auto;top:auto;bottom:4vh;transform:none}
   .long-panel p{display:none}
   .long-panel h2{font-size:34px}
-  .reels-head{left:16px;right:16px}
+  .reels-head{left:16px;right:16px;width:auto;bottom:4vh}
+  .reel-list{display:none}
+  .front{margin-top:auto;align-items:center;text-align:center;border-top:0}
   .reels-head p{display:none}
   .steps,.contact-grid{grid-template-columns:1fr}
   form.book{grid-template-columns:1fr;padding:22px}
@@ -236,14 +240,14 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <div class="reels-head">
       <p class="mono red">9:16 &middot; Shorts / Reels / TikTok</p>
       <h2>Made for the thumb</h2>
-      <p>Doctors and creators talking to camera, with quick hooks, 3D body animation and captions. Keep scrolling to spin the ring and tap the phone in front.</p>
+      <p>Doctors and creators talking to camera, with quick hooks, 3D body animation and captions. Scroll to turn the ring.</p>
+      <div class="front" aria-live="polite">
+        <p class="mono" id="front-tag">Reel</p>
+        <h3 id="front-title">Hair Transplant</h3>
+        <button class="pill pill-red" type="button" id="front-play">Play this reel</button>
+      </div>
+      <div class="reel-list" id="reel-list" aria-label="All reels"></div>
     </div>
-    <div class="front" aria-live="polite">
-      <p class="mono" id="front-tag">Reel</p>
-      <h3 id="front-title">Hair Transplant</h3>
-      <button class="pill pill-red" type="button" id="front-play">Play this reel</button>
-    </div>
-    <div class="reel-list" id="reel-list"></div>
   </section>
 
   <!-- ============ WORKFLOW ============ -->
@@ -474,9 +478,11 @@ ring.position.z = -1.6;
 const S = { mx:0, my:-0.95, mz:0, rx:.22, ry:-.62, ms:.62, rs:0, ry2:0, rot:0, ringY:0, film:'hero', intro:0 };
 gsap.to(S, { intro:1, duration:1.8, ease:'power3.out', delay:.15 });
 
-function fit(){ // shrink the scene on narrow screens
+function fitW(){ return 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z * camera.aspect / 10; }
+function fit(){ // shrink the scene on narrow or short screens
   const visW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z * camera.aspect;
-  return Math.min(1, visW / 7.2);
+  const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z;
+  return Math.min(1, visW / 7.2, visH / 5.2);
 }
 
 // Each section reports its scroll progress (0 to 1); the 3D pose is worked out from all of them in one place.
@@ -491,7 +497,7 @@ gsap.timeline({ scrollTrigger:{ trigger:'#long', start:'top top', end:'+=110%', 
   .from('.long-panel', { opacity:0, y:40, duration:.3 }, .05)
   .to({}, { duration:.7 });
 // reels: the monitor flies off, the ring of phones arrives and spins with the scroll
-ScrollTrigger.create({ trigger:'#reels', start:'top bottom', end:'top top', onUpdate:prog('i') });
+ScrollTrigger.create({ trigger:'#reels', start:'top 55%', end:'top top', onUpdate:prog('i') });
 gsap.timeline({ scrollTrigger:{ trigger:'#reels', start:'top top', end:'+=220%', scrub:1, pin:true, anticipatePin:1, onUpdate:prog('r') } })
   .from('.reels-head', { opacity:0, y:30, duration:.08 }, 0)
   .to({}, { duration:.92 });
@@ -506,7 +512,7 @@ function pose(){
   const steps = [
     [Q.h, { mx:0, my:mob ? .1 : .4, mz:0, rx:0, ry:0, ms:mob ? 1.05 : .98 }],
     [Math.min(1, Q.l*2.2), { mx:mob ? 0 : -2.75, my:mob ? 1.35 : 0, mz:0, rx:0, ry:mob ? 0 : .2, ms:mob ? .95 : .78 }],
-    [Q.i, { mx:mob ? 0 : -2.75, my:3.2, mz:-4, rx:0, ry:0, ms:.4 }]
+    [Q.i, { mx:mob ? 0 : -8, my:mob ? 5 : .3, mz:-3, rx:0, ry:mob ? 0 : .5, ms:.5 }]
   ];
   steps.forEach(([t, e]) => { for (const k in m) m[k] = mix(m[k], e[k], t); });
   Object.assign(S, m);
@@ -563,8 +569,10 @@ function frame(now){
   monitor.position.set(S.mx*k, (S.my + introY)*k, S.mz);
   monitor.rotation.set(S.rx + (1-S.intro)*.3 - M.y*.07, S.ry + (1-S.intro)*-.4 + M.x*.12, 0);
   monitor.scale.setScalar(Math.max(0.0001, S.ms * k * (.6 + .4*S.intro)));
-  monitor.visible = S.ms > .41 || S.rs < .98;
-  ring.scale.setScalar(Math.max(0.0001, S.rs * k * (innerWidth < 860 ? 1.55 : 1)));
+  monitor.visible = Q.i < .9;
+  const wide = innerWidth >= 861;
+  ring.scale.setScalar(Math.max(0.0001, S.rs * k * (wide ? .95 : 1.55)));
+  ring.position.x = wide ? 2.75 * fitW() : 0;
   ring.position.y = S.ringY * k;
   ring.rotation.set(.06 - M.y*.05, -(S.rot + M.x*.18), 0);
   ring.visible = S.rs > .01;
