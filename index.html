@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- EDIT HERE: page title and description shown in Google and link previews -->
 <title>Zubaer Shahriar | Video Editor for Doctors and Health Creators</title>
-<meta name="description" content="Medical student and video editor. YouTube videos, Shorts and medical explainers with 2D and 3D animation, for doctors and health creators.">
+<meta name="description" content="I turn doctors' raw footage into YouTube videos and Shorts patients can follow. Video editor and medical student, working with doctors and health creators.">
 <link rel="canonical" href="https://zubaershahriar.github.io/">
 <meta property="og:title" content="Zubaer Shahriar | Video Editor for Doctors">
 <meta property="og:description" content="YouTube videos, Shorts and medical explainers, edited by a medical student.">
@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://zubaershahriar.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Zubaer Shahriar", "url": "https://zubaershahriar.github.io/", "jobTitle": "Video editor for doctors and health creators", "description": "Medical student who edits YouTube videos and Shorts for doctors and health creators.", "affiliation": {"@type": "CollegeOrUniversity", "name": "Faridpur Medical College"}, "knowsAbout": ["Medical video editing", "YouTube video editing", "Short-form video editing", "Medical animation"], "sameAs": ["https://www.linkedin.com/in/zubaer-shahriar/"]}</script>
 <meta name="theme-color" content="#070709">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +112,22 @@ h1 span{color:var(--muted)}
 .step h3{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
 .step p{color:var(--muted);margin:0}
 
+/* one reel, up close */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0 0 40px;padding:0;list-style:none}
+.hero-copy .mono{font-size:13px}
+.shots img{width:100%;max-width:280px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.shots .mono{color:var(--dim);margin:20px 0 6px}
+.shots p{color:var(--muted);margin:0}
+.shots p b{color:var(--ink);font-weight:500}
+.about p{font-size:clamp(20px,2.2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:34ch;margin:0}
+.about .contact-grid{align-items:end}
+.about h2{margin-bottom:32px}
+.me{width:100%;max-width:360px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+
+.proofs{display:flex;flex-wrap:wrap;gap:40px 72px;align-items:flex-end}
+.proof{margin:0}
+.proof img{width:auto;height:64px}
+.proof figcaption{color:var(--muted);margin-top:16px}
 .contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:end}
 .links{margin-top:28px;border-top:1px solid var(--line)}
 .links a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;border-bottom:1px solid var(--line);text-decoration:none;transition:color .2s,padding .3s var(--ease)}
@@ -160,6 +177,9 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   .front{margin-top:auto;align-items:center;text-align:center;border-top:0}
   .reels-head p{display:none}
   .steps,.contact-grid{grid-template-columns:1fr}
+  .shots{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(66vw,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .shots li{scroll-snap-align:start}
+  .reels-head .front .mono{display:block}
   form.book{grid-template-columns:1fr;padding:22px}
   .block{padding:90px 0}
   .no-gl #long .fallback{left:16px;width:calc(100% - 32px);top:16vh;margin:0}
@@ -185,9 +205,10 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <nav aria-label="Main">
       <a href="#long">Work</a>
       <a href="#reels">Reels</a>
+      <a href="#about">About</a>
       <a href="#workflow">Process</a>
     </nav>
-    <a class="pill pill-red" href="#book">Book an edit</a>
+    <a class="pill pill-red" href="#book">Start with one video</a>
   </div>
 </header>
 
@@ -196,9 +217,9 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   <section id="hero" class="stage">
     <div class="hero-copy">
       <!-- EDIT HERE: role line, headline and intro -->
-      <p class="mono enter">Video editor &middot; Medical student</p>
+      <p class="mono enter">Video editor for doctors &middot; Medical student</p>
       <h1 class="enter">Your medicine, made easy to <span>watch.</span></h1>
-      <p class="enter">YouTube videos and Shorts for doctors and health creators.</p>
+      <p class="enter">I turn doctors' raw footage into YouTube videos and Shorts patients can follow.</p>
     </div>
     <img class="fallback" src="./thumbnails/ghost-pepper-3d.jpg" alt="3D animation of a tear in the lower esophagus" width="1280" height="720">
     <div class="hero-now">
@@ -224,7 +245,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
       <h2>Long-form</h2>
       <!-- EDIT HERE: long-form titles -->
       <button class="film" type="button" data-play="long-demo"><img src="./thumbnails/long-demo.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>Shiliguri Corridor</b><span>01:35</span></div></button>
-      <button class="film" type="button" data-play="lf02"><img src="./thumbnails/long-form-demo-02.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>The Ghost Pepper Case</b><span>09:29</span></div></button>
+      <button class="film" type="button" data-play="lf02"><img src="./thumbnails/long-form-demo-02.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>The Ghost Pepper Case</b><span>09:29 &middot; My own film</span></div></button>
     </div>
   </section>
 
@@ -233,20 +254,60 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     <div class="reels-head">
       <h2>Reels</h2>
       <div class="front" aria-live="polite">
-        <p class="mono" id="front-tag">01 / 10</p>
-        <h3 id="front-title">Hair Transplant</h3>
+        <p class="mono" id="front-tag">01 / 08 &middot; Client work</p>
+        <h3 id="front-title">Muscle and brain health</h3>
         <button class="pill pill-red" type="button" id="front-play">Play this reel</button>
       </div>
     </div>
   </section>
 
+  <!-- ============ ONE REEL, UP CLOSE ============ -->
+  <section id="closeup" class="block">
+    <div class="wrap">
+      <h2>One client reel, up close</h2>
+      <!-- EDIT HERE: three moments from one real project -->
+      <ul class="shots">
+        <li><img src="./breakdown/brain.jpg" alt="The doctor talking, with a muscle connected to a brain drawn beside him" width="720" height="1280" loading="lazy"><p class="mono">0:03</p><p><b>He says muscle matters for the brain.</b> A line runs from the muscle to the brain while he says it.</p></li>
+        <li><img src="./breakdown/muscle.jpg" alt="An anatomy model with the words 30 to 40 percent of the average person's bodyweight" width="720" height="1280" loading="lazy"><p class="mono">0:22</p><p><b>He gives a number.</b> It appears next to a full body, so you can see how much muscle that is.</p></li>
+        <li><img src="./breakdown/study.jpg" alt="The doctor in front of a published paper with the key words highlighted" width="720" height="1280" loading="lazy"><p class="mono">0:31</p><p><b>He mentions the research.</b> The paper itself comes up, with the key words highlighted.</p></li>
+      </ul>
+      <button class="pill pill-red" type="button" data-play="short06">Watch the reel</button>
+    </div>
+  </section>
+
+  <!-- ============ A REPLY ============ -->
+  <section id="reply" class="block" style="padding-top:0" aria-label="Client replies">
+    <div class="wrap proofs">
+      <figure class="proof">
+        <img src="./proof/reply.png" alt="Chat message: That's pretty good!" width="540" height="133" loading="lazy">
+        <figcaption>A client's reply to one of my edits, by direct message.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="./proof/reply-2.png" alt="Chat message: hae output looks good" width="614" height="123" loading="lazy">
+        <figcaption>A client's reply to a physics video I edited. “Hae” means yes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="block about" style="padding-top:0">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Who edits it</h2>
+        <!-- EDIT HERE: your photo and the text beside it -->
+        <img class="me" src="./about/zubaer.jpg" alt="Zubaer Shahriar in a black jacket and shirt" width="960" height="1200" loading="lazy">
+      </div>
+      <p>I'm Zubaer, a medical student at Faridpur Medical College in Bangladesh. I've edited talking head videos for two years. I study what you talk about, so I catch the clinical details most editors miss.</p>
+    </div>
+  </section>
+
   <!-- ============ WORKFLOW ============ -->
-  <section id="workflow" class="block">
+  <section id="workflow" class="block" style="padding-top:0">
     <div class="wrap">
       <h2>Process</h2>
       <!-- EDIT HERE: your workflow -->
       <div class="steps">
-        <div class="step"><div class="fig" data-fig="riffle" aria-label="A bin of your clips. Point at one and it stands up"></div><p class="read mono"><span>01</span><b data-read="riffle"></b></p><h3>Brief</h3><p>Send the footage and a video you like.</p></div>
+        <div class="step"><div class="fig" data-fig="riffle" aria-label="A bin of your clips. Point at one and it stands up"></div><p class="read mono"><span>01</span><b data-read="riffle"></b></p><h3>Brief</h3><p>Send a link to the footage and a video you like.</p></div>
         <div class="step"><div class="fig" data-fig="exploded" aria-label="The edit in layers: picture, motion, captions, sound"></div><p class="read mono"><span>02</span><b data-read="exploded"></b></p><h3>Cut</h3><p>A first cut in 48 hours.</p></div>
         <div class="step"><div class="fig" data-fig="phone" aria-label="A phone in layers, for the 9:16 exports"></div><p class="read mono"><span>03</span><b data-read="phone"></b></p><h3>Deliver</h3><p>16:9 and 9:16 masters, ready to upload.</p></div>
       </div>
@@ -257,13 +318,14 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   <section id="book" class="block">
     <div class="wrap contact-grid">
       <div>
-        <h2>Send me your footage</h2>
-        <p class="lede" style="margin-bottom:0">I reply on WhatsApp, usually the same day.</p>
+        <h2>Start with one video</h2>
+        <p class="lede" style="margin-bottom:0">Send me the raw footage. You get a first cut in 48 hours, then decide if we keep going. I reply on WhatsApp, usually the same day.</p>
       </div>
       <div>
         <!-- EDIT HERE: contact links -->
         <div class="links">
-          <a href="https://wa.me/8801870391293" target="_blank" rel="noopener"><span>WhatsApp</span><span>Message me &#8599;</span></a>
+          <a href="https://wa.me/8801870391293?text=Hi%20Zubaer%2C%20I%20have%20one%20raw%20video%20for%20you%20to%20edit.%20Here%20is%20the%20link%3A%20" target="_blank" rel="noopener"><span>Send one raw video</span><span>WhatsApp &#8599;</span></a>
+          <a href="https://wa.me/8801870391293?text=Hi%20Zubaer%2C%20what%20would%20you%20change%20first%20in%20this%20video%3F%20" target="_blank" rel="noopener"><span>Ask what I'd change first</span><span>WhatsApp &#8599;</span></a>
           <a href="mailto:zubaershahriarln@gmail.com"><span>Email</span><span>zubaershahriarln@gmail.com</span></a>
           <a href="https://www.linkedin.com/in/zubaer-shahriar/" target="_blank" rel="noopener"><span>LinkedIn</span><span>/in/zubaer-shahriar &#8599;</span></a>
         </div>
@@ -288,14 +350,14 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
 <script>
 /* ===================== EDIT HERE: your videos =====================
    kind: "long" (16:9) or "reel" (9:16). loop = short silent clip used on the 3D screens.
-   Newest reels first. Set isNew:false once they are not new any more. */
+   Client work first, then the newest. Set isNew:false once they are not new any more. */
 window.VIDEOS = {
   "long-demo":       {kind:"long", title:"Shiliguri Corridor", src:"./assets/long-demo.mp4", thumb:"./thumbnails/long-demo.jpg", loop:"./loops/hero.mp4"},
   "lf02":            {kind:"long", title:"The Ghost Pepper Case", src:"./assets/long-form-demo-02.mp4", thumb:"./thumbnails/long-form-demo-02.jpg", loop:"./loops/lf02.mp4"},
-  "hair-transplant": {kind:"reel", title:"Hair Transplant", tag:"Doctor explainer · 3D", src:"./assets/hair-transplant.mp4", thumb:"./thumbnails/hair-transplant.jpg", loop:"./loops/hair-transplant.mp4", isNew:true},
-  "air-fresheners":  {kind:"reel", title:"Air Fresheners and Your Brain", tag:"Doctor explainer · 3D", src:"./assets/air-fresheners.mp4", thumb:"./thumbnails/air-fresheners.jpg", loop:"./loops/air-fresheners.mp4", isNew:true},
-  "short05":         {kind:"reel", title:"Iron infusions, by a hematologist", tag:"Client work · Doctor", src:"./assets/short05.mp4", thumb:"./thumbnails/short05.jpg", loop:"./loops/short05.mp4"},
-  "short06":         {kind:"reel", title:"Muscle and brain health", tag:"Client work · Doctor", src:"./assets/short06.mp4", thumb:"./thumbnails/short06.jpg"},
+  "short06":         {kind:"reel", title:"Muscle and brain health", tag:"Client work", src:"./assets/short06.mp4", thumb:"./thumbnails/short06.jpg"},
+  "short05":         {kind:"reel", title:"Iron infusions, by a hematologist", tag:"Client work", src:"./assets/short05.mp4", thumb:"./thumbnails/short05.jpg", loop:"./loops/short05.mp4"},
+  "hair-transplant": {kind:"reel", title:"Hair Transplant", tag:"Sample edit, not a client", src:"./assets/hair-transplant.mp4", thumb:"./thumbnails/hair-transplant.jpg", loop:"./loops/hair-transplant.mp4", isNew:true},
+  "air-fresheners":  {kind:"reel", title:"Air Fresheners and Your Brain", tag:"Sample edit, not a client", src:"./assets/air-fresheners.mp4", thumb:"./thumbnails/air-fresheners.jpg", loop:"./loops/air-fresheners.mp4", isNew:true},
   "short01":         {kind:"reel", title:"Trading and self-control", tag:"Talking head", src:"./assets/short01.mp4", thumb:"./thumbnails/short01.jpg", loop:"./loops/short01.mp4"},
   "short02":         {kind:"reel", title:"Discipline over motivation", tag:"Talking head", src:"./assets/short02.mp4", thumb:"./thumbnails/short02.jpg"},
   "short03":         {kind:"reel", title:"Forms that convert", tag:"Captions", src:"./assets/short03.mp4", thumb:"./thumbnails/short03.jpg"},
@@ -325,7 +387,7 @@ window.setFront = id => {
   const v = VIDEOS[id]; window.frontId = id;
   document.getElementById('front-title').innerHTML = v.title + (v.isNew ? '<span class="new">New</span>' : '');
   const n = REEL_IDS.indexOf(id) + 1, pad = x => String(x).padStart(2, '0');
-  document.getElementById('front-tag').textContent = pad(n) + ' / ' + pad(REEL_IDS.length);
+  document.getElementById('front-tag').textContent = pad(n) + ' / ' + pad(REEL_IDS.length) + ' · ' + v.tag;
 };
 setFront(REEL_IDS[0]);
 document.getElementById('front-play').onclick = () => playVideo(window.frontId);
@@ -468,7 +530,7 @@ gsap.timeline({ scrollTrigger:{ trigger:'#reels', start:'top top', end:'+=220%',
   .from('.reels-head', { opacity:0, y:30, duration:.08 }, 0)
   .to({}, { duration:.92 });
 // leaving: the ring sinks away under the workflow section
-ScrollTrigger.create({ trigger:'#workflow', start:'top bottom', end:'top 20%', onUpdate:prog('o') });
+ScrollTrigger.create({ trigger:'#closeup', start:'top bottom', end:'top 20%', onUpdate:prog('o') });
 
 const mix = (a, b, t) => a + (b - a) * t;
 function pose(){
