@@ -52,9 +52,9 @@ main,footer,.nav{position:relative;z-index:1}
 .nav nav{display:flex;gap:26px}
 .nav nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:14px 0;transition:color .2s}
 .nav nav a:hover{color:var(--ink)}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid transparent;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid transparent;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),background-size .4s var(--ease)}
 .pill:active{transform:scale(.98)}
-.pill-red{background:var(--ink);color:var(--bg)} .pill-red:hover{background:#ffffff}
+.pill-red{background:var(--ink);color:var(--bg)}
 .pill-ghost{border-color:var(--line-2);background:rgba(7,7,9,.4)} .pill-ghost:hover{border-color:var(--muted)}
 .nav .pill{min-height:32px;padding:0 14px;font-size:13px;border-radius:8px}
 
@@ -96,6 +96,18 @@ h1 span{color:var(--muted)}
 .new{color:var(--red);font-family:var(--mono);font-size:12px;font-weight:400;margin-left:10px;vertical-align:middle;letter-spacing:0}
 #reels{cursor:grab}
 #reels.hovering{cursor:pointer}
+
+/* hover: red sweeps across the button and it lifts */
+.pill{background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-origin:border-box;background-size:0 100%}
+.nav nav a{background:linear-gradient(var(--red),var(--red)) no-repeat 0 calc(100% - 10px)/0 1px;transition:color .2s,background-size .35s var(--ease)}
+.film img,.close{transition:transform .35s var(--ease)}
+@media (hover:hover){
+  .pill:hover{background-size:100% 100%;color:#fff;transform:translateY(-3px);box-shadow:0 10px 28px rgba(225,29,72,.35)}
+  .pill:active{transform:scale(.97)}
+  .nav nav a:hover{background-size:100% 1px}
+  .film:hover img{transform:scale(1.05)}
+  .close:hover{transform:rotate(90deg)}
+}
 
 /* solid sections */
 .block{position:relative;z-index:2;background:var(--bg);padding:160px 0}
@@ -530,7 +542,7 @@ REEL_IDS.forEach((id, i) => {
 ring.position.z = -1.6;
 
 /* ---- scroll-driven state ---- */
-const S = { mx:0, my:-0.95, mz:0, rx:.22, ry:-.62, ms:.62, rs:0, ry2:0, rot:0, ringY:0, film:'hero', intro:0 };
+const S = { mx:0, my:-0.95, mz:0, rx:.22, ry:-.62, ms:.62, rs:0, ry2:0, rot:0, film:'hero', intro:0 };
 gsap.to(S, { intro:1, duration:1.8, ease:'power3.out', delay:.15 });
 
 function fit(){ // shrink the scene on narrow or short screens
@@ -553,8 +565,8 @@ gsap.timeline({ scrollTrigger:{ trigger:'#long', start:'top top', end:'+=110%', 
 // reels: the monitor flies off, the ring of phones arrives and spins with the scroll
 ScrollTrigger.create({ trigger:'#reels', start:'top 55%', end:'top top', onUpdate:prog('i') });
 gsap.timeline({ scrollTrigger:{ trigger:'#reels', start:'top top', end:'+=220%', scrub:1, pin:true, anticipatePin:1, onUpdate:prog('r') } })
-  .from('.reels-head', { opacity:0, y:30, duration:.08 }, 0)
-  .to({}, { duration:.92 });
+  .to({}, { duration:1 });
+gsap.from('.reels-head', { opacity:0, ease:'none', scrollTrigger:{ trigger:'#reels', start:'top 60%', end:'top 10%', scrub:true } });
 // leaving: the ring sinks away under the workflow section
 ScrollTrigger.create({ trigger:'#closeup', start:'top bottom', end:'top 20%', onUpdate:prog('o') });
 
@@ -571,10 +583,20 @@ function pose(){
   steps.forEach(([t, e]) => { for (const k in m) m[k] = mix(m[k], e[k], t); });
   Object.assign(S, m);
   S.rs = Q.i * (1 - Q.o);
-  S.ringY = mix(-1.5, mob ? .35 : .2, Q.i);
   // scrolling turns the ring one phone at a time, so there is always one in the middle
   S.rot += (Math.round(P.r * (N - 1)) * Math.PI * 2 / N - S.rot) * ease(5);
   S.film = P.l > .02 ? 'lf' : 'hero';
+}
+
+// The front phone sits exactly in the middle of the space between the title and the text under it, at any screen size.
+const headEl = document.querySelector('.reels-head'), titleEl = headEl.querySelector('h2'), frontEl = headEl.querySelector('.front');
+function ringSpot(){
+  const F = innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2))), D = camera.position.z - ring.position.z;
+  const top = headEl.offsetTop + titleEl.offsetTop + titleEl.offsetHeight, bottom = headEl.offsetTop + frontEl.offsetTop;
+  const h = (bottom - top) * .86, w = innerWidth * .46;
+  const s = Math.min(h*D / (PH*F + h*R), w*D / (PW*F + w*R));
+  const px = document.getElementById('reels').getBoundingClientRect().top + (top + bottom) / 2;
+  return { s, y:(innerHeight/2 - px) * (D - R*s) / F };
 }
 
 /* ---- pick a phone with the pointer ---- */
@@ -630,11 +652,11 @@ function frame(now){
   monitor.rotation.set(S.rx + (1-S.intro)*.3 - M.y*.07, S.ry + (1-S.intro)*-.4 + M.x*.12, 0);
   monitor.scale.setScalar(Math.max(0.0001, S.ms * k * (.6 + .4*S.intro)));
   monitor.visible = Q.i < .9;
-  const wide = innerWidth >= 861;
-  ring.scale.setScalar(Math.max(0.0001, S.rs * k * (wide ? .9 : 1.55)));
+  const spot = ringSpot(), tilt = .06 + M.y*.14, rs = Math.max(0.0001, S.rs * spot.s);
+  ring.scale.setScalar(rs);
+  ring.rotation.set(tilt, -S.rot, 0);
   ring.position.x = 0;
-  ring.position.y = S.ringY * k;
-  ring.rotation.set(.06 + M.y*.14, -S.rot + M.x*.12, -M.x*.03);   // the whole ring leans toward the cursor
+  ring.position.y = spot.y + Math.sin(tilt) * R * rs;   // tilting must not push the front phone off center
   ring.visible = S.rs > .01;
   // which phone is in front?
   if (ring.visible){
@@ -645,7 +667,7 @@ function frame(now){
       const u = p.userData; u.lift = (u.lift || 0) + ((u.id === hovered ? 1 : 0) - (u.lift || 0)) * ease(8);
       const rr = R + u.lift*.45;
       p.position.set(Math.sin(u.a)*rr, u.lift*.08, Math.cos(u.a)*rr);
-      p.rotation.set(M.y*.16, u.a + M.x*.36, 0);
+      p.rotation.set(M.y*.16, u.a + M.x*.42, 0);
     });
     if (best && best.userData.id !== lastFront){ lastFront = best.userData.id; setFront(lastFront); }
   }
