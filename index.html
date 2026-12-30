@@ -124,6 +124,14 @@ h1 span{color:var(--muted)}
 .about h2{margin-bottom:32px}
 .me{width:100%;max-width:360px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
 
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ba div{border-top:1px solid var(--line);padding-top:24px}
+.ba .mono{color:var(--muted);margin:0 0 12px}
+.ba .num{font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.ba div:first-child .num{color:var(--dim)}
+.ba p{color:var(--muted);margin:0}
+.ba .num.on{color:var(--ink)}
+.ba-note{color:var(--muted);max-width:52ch;margin:40px 0 0}
 .proofs{display:flex;flex-wrap:wrap;gap:40px 72px;align-items:flex-end}
 .proof{margin:0}
 .proof img{width:auto;height:64px}
@@ -178,7 +186,7 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
   .reels-head{left:16px;right:16px;width:auto;bottom:4vh}
   .front{margin-top:auto;align-items:center;text-align:center;border-top:0}
   .reels-head p{display:none}
-  .steps,.contact-grid{grid-template-columns:1fr}
+  .steps,.contact-grid,.ba{grid-template-columns:1fr}
   .shots{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(66vw,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
   .shots li{scroll-snap-align:start}
   .reels-head .front .mono{display:block}
@@ -277,12 +285,25 @@ dialog.tall video{max-width:92vw;max-height:88vh;aspect-ratio:9/16}
     </div>
   </section>
 
+  <!-- ============ ONE CHANNEL ============ -->
+  <section id="results" class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>From 34 views to 21K</h2>
+      <!-- Numbers checked on YouTube, 30 December 2026 -->
+      <div class="ba">
+        <div><p class="mono">April 2026</p><p class="num">34, 53, 110</p><p>Views on three early videos.</p></div>
+        <div><p class="mono">May and July 2026</p><p class="num on">21K and 10K</p><p>Views on two later videos.</p></div>
+      </div>
+      <p class="ba-note">One YouTube channel, and I edited all five videos. The two later ones are its most watched, not its average.</p>
+    </div>
+  </section>
+
   <!-- ============ A REPLY ============ -->
   <section id="reply" class="block" style="padding-top:0" aria-label="Client replies">
     <div class="wrap proofs">
       <figure class="proof lead">
         <img src="./proof/journey.png" alt="Chat message: Thank you brother. Congratulations also to you, you are big part of this journey" width="986" height="280" loading="lazy">
-        <figcaption>From a creator, when their channel could first apply to the YouTube Partner Program.</figcaption>
+        <figcaption>From the same creator, when their channel could first apply to the YouTube Partner Program.</figcaption>
       </figure>
       <figure class="proof">
         <img src="./proof/reply.png" alt="Chat message: That's pretty good!" width="540" height="133" loading="lazy">
