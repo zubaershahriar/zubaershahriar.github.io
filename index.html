@@ -88,8 +88,8 @@ h1 span{color:var(--muted)}
 .film em{font-style:normal;color:var(--muted)}
 
 /* reels stage */
-.reels-head{position:absolute;left:max(24px,calc((100vw - 1180px)/2));top:calc(52px + 5vh);bottom:5vh;width:min(380px,32vw);display:flex;flex-direction:column}
-.front{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
+.reels-head{position:absolute;left:24px;right:24px;top:calc(52px + 4vh);bottom:4vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+.front{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:auto}
 .front .mono{color:var(--dim);margin:0}
 .front h3{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:500}
 .front .pill{margin-top:8px}
@@ -533,7 +533,6 @@ ring.position.z = -1.6;
 const S = { mx:0, my:-0.95, mz:0, rx:.22, ry:-.62, ms:.62, rs:0, ry2:0, rot:0, ringY:0, film:'hero', intro:0 };
 gsap.to(S, { intro:1, duration:1.8, ease:'power3.out', delay:.15 });
 
-function fitW(){ return 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z * camera.aspect / 10; }
 function fit(){ // shrink the scene on narrow or short screens
   const visW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z * camera.aspect;
   const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.position.z;
@@ -572,8 +571,9 @@ function pose(){
   steps.forEach(([t, e]) => { for (const k in m) m[k] = mix(m[k], e[k], t); });
   Object.assign(S, m);
   S.rs = Q.i * (1 - Q.o);
-  S.ringY = mix(-1.5, mob ? .35 : -.15, Q.i);
-  S.rot = Q.r * Math.PI * 2 * (N - 1) / N;
+  S.ringY = mix(-1.5, mob ? .35 : .2, Q.i);
+  // scrolling turns the ring one phone at a time, so there is always one in the middle
+  S.rot += (Math.round(P.r * (N - 1)) * Math.PI * 2 / N - S.rot) * ease(5);
   S.film = P.l > .02 ? 'lf' : 'hero';
 }
 
@@ -607,6 +607,11 @@ const clock = new THREE.Clock(); let lastFront = null;
 const M = { x:0, y:0, tx:0, ty:0 };
 if (!reduce && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { M.tx = e.clientX/innerWidth*2-1; M.ty = e.clientY/innerHeight*2-1; }, { passive:true });
 document.addEventListener('pointerleave', () => { M.tx = 0; M.ty = 0; });
+// on touch screens the ring leans toward the finger instead
+if (!reduce){
+  reelsEl.addEventListener('touchmove', e => { const f = e.touches[0]; M.tx = f.clientX/innerWidth*2-1; M.ty = f.clientY/innerHeight*2-1; }, { passive:true });
+  ['touchend','touchcancel'].forEach(n => reelsEl.addEventListener(n, () => { M.tx = 0; M.ty = 0; }, { passive:true }));
+}
 function resize(){
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight, false);
@@ -626,18 +631,21 @@ function frame(now){
   monitor.scale.setScalar(Math.max(0.0001, S.ms * k * (.6 + .4*S.intro)));
   monitor.visible = Q.i < .9;
   const wide = innerWidth >= 861;
-  ring.scale.setScalar(Math.max(0.0001, S.rs * k * (wide ? .95 : 1.55)));
-  ring.position.x = wide ? 2.75 * fitW() : 0;
+  ring.scale.setScalar(Math.max(0.0001, S.rs * k * (wide ? .9 : 1.55)));
+  ring.position.x = 0;
   ring.position.y = S.ringY * k;
-  ring.rotation.set(.06 - M.y*.05, -(S.rot + M.x*.18), 0);
+  ring.rotation.set(.06 + M.y*.14, -S.rot + M.x*.12, -M.x*.03);   // the whole ring leans toward the cursor
   ring.visible = S.rs > .01;
   // which phone is in front?
   if (ring.visible){
     let best = null, bz = -Infinity;
     phones.forEach(p => {
       p.getWorldPosition(tmp); if (tmp.z > bz){ bz = tmp.z; best = p; }
-      const lift = (p.userData.id === hovered ? .18 : 0);
-      p.position.y += (lift - p.position.y) * ease(10);
+      // each phone turns to face the cursor; the one under it comes forward
+      const u = p.userData; u.lift = (u.lift || 0) + ((u.id === hovered ? 1 : 0) - (u.lift || 0)) * ease(8);
+      const rr = R + u.lift*.45;
+      p.position.set(Math.sin(u.a)*rr, u.lift*.08, Math.cos(u.a)*rr);
+      p.rotation.set(M.y*.16, u.a + M.x*.36, 0);
     });
     if (best && best.userData.id !== lastFront){ lastFront = best.userData.id; setFront(lastFront); }
   }
